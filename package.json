@@ -1,0 +1,19 @@
+{
+  "name": "website2video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Turn a website URL into a 24-second launch film.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-sc": "^5.2.5",
+    "@fontsource/outfit": "^5.2.5",
+    "express": "^4.21.2",
+    "playwright": "1.49.1"
+  }
+}

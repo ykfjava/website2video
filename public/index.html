@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cut — a launch film from any site</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231b1914'/%3E%3Crect x='3' y='3' width='4' height='10' fill='%23e7e1d6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/vendor/outfit/latin-400.css">
+  <link rel="stylesheet" href="/vendor/outfit/latin-700.css">
+  <link rel="stylesheet" href="/vendor/noto/chinese-simplified-400.css">
+  <link rel="stylesheet" href="/vendor/noto/chinese-simplified-700.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <span class="mark">Cut</span>
+      <span class="spec">1920×1080 · H.264 · 24 seconds · with music</span>
+    </header>
+
+    <main>
+      <h1>A launch film from the site itself.</h1>
+      <p class="lede">Paste a public URL. The cut uses that site’s words, screenshots, and colors, then hands back a video, a poster, and a caption.</p>
+
+      <form id="form">
+        <label for="url">Website URL</label>
+        <div class="row">
+          <input id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com" required>
+          <button id="go" type="submit">Generate film</button>
+        </div>
+      </form>
+
+      <p id="alert" class="alert" role="alert" hidden></p>
+      <p id="live" class="sr" aria-live="polite"></p>
+
+      <section id="progress" hidden>
+        <div class="progress-head">
+          <h2>Making the film</h2>
+          <span id="elapsed"></span>
+        </div>
+        <ol id="steps">
+          <li data-step="capture">Reading the site</li>
+          <li data-step="write">Writing the story</li>
+          <li data-step="design">Designing the frames</li>
+          <li data-step="render">Rendering the film</li>
+        </ol>
+        <p id="queue" hidden></p>
+      </section>
+
+      <section id="result" hidden>
+        <div class="result-head">
+          <h2>Ready</h2>
+          <span id="meta"></span>
+        </div>
+        <video id="player" controls playsinline></video>
+        <p id="warning" class="warning" hidden></p>
+        <div class="outputs">
+          <img id="poster" alt="Poster frame">
+          <div>
+            <h3>Caption</h3>
+            <p id="caption"></p>
+            <div class="downloads">
+              <a id="dl-video" download="video.mp4">video.mp4</a>
+              <a id="dl-poster" download="poster.png">poster.png</a>
+              <a id="dl-caption" download="caption.txt">caption.txt</a>
+            </div>
+          </div>
+        </div>
+        <button id="again" type="button">Make another</button>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
